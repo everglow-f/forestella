@@ -87,12 +87,12 @@ function parseId(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return u;
  const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:null}
 function tabs(){$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll()}
 function render(){
- $('list').innerHTML=list.map((s,i)=>{const link=s.id?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(s.id)}" target="_blank" rel="noopener">유튜브↗</a><button data-link="${i}">링크 변경</button>`:`<button data-link="${i}">링크 넣기</button>`;
-  const row=editI===i?`<div class="lrow"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
+ $('list').innerHTML=list.map((s,i)=>{const link=s.id?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(s.id)}" target="_blank" rel="noopener">유튜브↗</a><button data-link="${i}">수정</button>`:`<button data-link="${i}">링크 넣기</button>`;
+  const row=editI===i?`<div class="lrow"><input id="tin" placeholder="곡 제목" value="${esc(s.title||'')}"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
   return `<li data-i="${i}" class="${i===cur?'cur':''} ${s.id?'':'nolink'}" style="flex-wrap:wrap"><span>${i===cur?'▶':i+1}</span><span class="t">${isAll()?`<span class="tag">${owner(s)}</span>`:''}${esc(s.title||s.id)}</span>${link}${isAll()?'':`<button data-up="${i}" aria-label="위로">↑</button><button data-del="${i}" aria-label="삭제">삭제</button>`}${row}</li>`}).join('');
  const n=list.filter(x=>x.id).length;
  $('now').textContent=cur>=0&&list[cur]?'지금: '+(list[cur].title||list[cur].id):`${isAll()?'전체 멤버 섞기:':mem+' 도입부'} 곡 ${list.length}개 (재생 가능 ${n}개) · 곡을 고르세요`;
- if(editI>=0&&$('lin'))$('lin').focus();
+ if(editI>=0&&$('tin'))(list[editI].id?$('tin'):$('lin')).focus();
 }
 const ok=i=>list[i]&&list[i].id;
 function playAt(i,dir){if(!list.length)return;i=(i+list.length)%list.length;dir=dir||1;
@@ -105,9 +105,11 @@ function nextIdx(){const c=list.map((x,i)=>i).filter(ok);if(!c.length)return -1;
 $('list').onclick=e=>{const d=e.target.dataset;
  if(d.link!=null){editI=editI===+d.link?-1:+d.link;render();return}
  if(d.cancel!=null){editI=-1;render();return}
- if(d.save!=null){const v=$('lin').value.trim(),i=+d.save;if(!v){list[i].id='';editI=-1;save();render();return}
+ if(d.save!=null){const v=$('lin').value.trim(),i=+d.save,t=$('tin').value.trim();
+  if(!t&&!v){$('tin').placeholder='곡 제목이나 링크를 입력하세요';return}
+  if(!v){list[i].id='';list[i].title=t;editI=-1;save();render();return}
   const id=parseId(v);if(!id){$('lin').value='';$('lin').placeholder='올바른 유튜브 링크가 아닙니다';return}
-  list[i].id=id;editI=-1;save();render();return}
+  list[i].id=id;list[i].title=t||id;editI=-1;save();render();return}
  if(e.target.tagName==='INPUT')return;
  if(d.del!=null){const i=+d.del;list.splice(i,1);if(i<cur)cur--;else if(i===cur)cur=-1;editI=-1;save();render();return}
  if(d.up!=null){const i=+d.up;if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];if(cur===i)cur--;else if(cur===i-1)cur++;save();render()}return}
@@ -128,7 +130,7 @@ $('addb').onclick=()=>{const u=$('url').value.trim(),t=$('ttl').value.trim();let
  if(!id&&!t){$('ttl').placeholder='곡 제목이나 링크를 입력하세요';$('ttl').focus();return}
  list.push({id,title:t||id});$('url').value='';$('ttl').value='';save();render()};
 $('ttl').onkeydown=$('url').onkeydown=e=>{if(e.key==='Enter')$('addb').click()};
-$('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='lin')$('list').querySelector('[data-save]').click()};
+$('list').onkeydown=e=>{if(e.key==='Enter'&&(e.target.id==='lin'||e.target.id==='tin'))$('list').querySelector('[data-save]').click()};
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{playerVars:Object.assign({playsinline:1,rel:0},location.protocol.startsWith('http')?{origin:location.origin}:{}),
  events:{onReady:()=>{ready=true;if(cur>=0)player.cueVideoById(list[cur].id)},
   onStateChange:e=>{$('play').textContent=e.data===1?'⏸ 일시정지':'▶ 재생';
