@@ -61,6 +61,7 @@ li button{min-height:28px;padding:0 6px;font-size:12px;border-radius:8px}
   <button id="shuf">셔플</button>
   <button id="rep">반복: 전체</button>
 </div>
+<div id="smsg" class="bmsg" style="margin:4px 0 8px"></div>
 <ol id="list"></ol>
 <details class="bk"><summary>목록 옮기기 (내보내기 · 불러오기)</summary>
   <div class="ctr"><button id="exb">내보내기 (복사)</button></div>
@@ -76,20 +77,25 @@ const MEM=['배두훈','강형호','조민규','고우림','저장소'];
 const seed={"배두훈": [{"id": "3ChZDTM5X0E", "title": "야생화 • 유희열의 스케치북 • 200703"}, {"id": "74onv2lr37M", "title": "Armageddon • THE LEGACY • 2026"}, {"id": "N2anKciIFJY", "title": "White Night (백야) • White Night (백야) • 2023"}, {"id": "g1P-uHFGamE", "title": "Piano Man • Piano Man • 2024"}, {"id": "lSjqxZ_3TY4", "title": "그 후로 오랫동안 • 불명2 • 200314"}, {"id": "eL6dFGQjOfc", "title": "슬픔보다 더 슬픈 이야기 • 불명 • 240224"}, {"id": "Aw_DiXVTbnA", "title": "마법의 성 • Mystique • 2019"}, {"id": "ScwrZAoDaRU", "title": "살다가 • 불명2 • 211106"}, {"id": "eUb4nu6nZBk", "title": "Chosen One • 아라문의 검 OST Part 1 • 2023"}, {"id": "", "title": "유어마이스타"}, {"id": "", "title": "드림 어 리틀"}, {"id": "", "title": "시간여행"}], "강형호": [{"id": "5UBxszm63QQ", "title": "이등병의 편지 • 불명 • 200613"}, {"id": "gOLXF7X-2HE", "title": "그리고 봄 • 그리고 봄 • 2024"}, {"id": "bn36rsPas1Q", "title": "꽃병 • THE LEGACY • 2026"}, {"id": "l4mpkLACPJg", "title": "Snow Globe • Unfinished • 2023"}, {"id": "nobKxT_Ngls", "title": "Still Here • Still Here • 2025"}, {"id": "lKIXpIanXmw", "title": "Nella Notte • Nella Notte • 2026"}, {"id": "hOfCBcqSvhQ", "title": "Etude • Etude • 2026"}, {"id": "iEFRjlGWv58", "title": "UTOPIA • [The Bloom : UTOPIA] The Borders of Utopia • 2022"}, {"id": "5qE_ekZ-Jto", "title": "The Show Must Go On • THE LEGACY • 2026"}, {"id": "WDju_l75Ij0", "title": "KOOL • KOOL • 2023"}, {"id": "ralXsga2la4", "title": "Save our lives • The Beginning : World Tree • 2022"}, {"id": "PNiWroSUCRk", "title": "너에게 • 불명2 • 260321"}, {"id": "COP6f9p4hDE", "title": "For Life • The Beginning : World Tree • 2022"}, {"id": "nu1_hDEHrbA", "title": "내 마음에 주단을 깔고 • 불명2 • 220326"}, {"id": "sOyL6wRXPio", "title": "바람이 건네준 말 • 바람이 건네준 말 • 2020"}, {"id": "fUeUjiigcS0", "title": "숲의 노래 *Special Track (To. SOOP BYEOL) • The Beginning : World Tree • 2022"}, {"id": "y7J0sKJdv-M", "title": "넬라 판타지아 • 넬라 판타지아 • 2020"}, {"id": "BYMx-yt4dzI", "title": "Parla più piano • THE LEGACY • 2026"}, {"id": "", "title": "My Eden"}], "조민규": [{"id": "A_mBKW1OOIw", "title": "곤드레 만드레 (불후의 명곡 2020.05.02)"}, {"id": "BzRlONhltTM", "title": "My Favorite Things • Mystique • 2019"}, {"id": "1MojQ66rFrk", "title": "In Un'Altra Vita • Evolution • 2018"}, {"id": "X6ZFhsY_n88", "title": "Scarborough Fair • THE LEGACY • 2026"}, {"id": "Z0hWgf767IM", "title": "Dell`amore Non Si Sa • Evolution • 2018"}, {"id": "Z0hWgf767IM", "title": "Chagall's Dream • Unfinished • 2023"}, {"id": "94b4NTnFgQc", "title": "멀어지지 말아주세요 • The Beginning : World Tree • 2022"}, {"id": "IJWDo-7w_zE", "title": "Stand By Me • Stand By Me • 2022"}, {"id": "1XktCNn31Lo", "title": "눈을 감아도 • Evolution • 2018"}, {"id": "y8jC1mdtbcs", "title": "Bohemian Rhapsody • Mystique • 2019"}, {"id": "u1YtcEbKcuE", "title": "Moonlight • The Beginning : World Tree • 2022"}, {"id": "hQUtkjy6ecc", "title": "사랑의 여정 • Evolution • 2018"}, {"id": "", "title": "델라모레 눈시싸"}, {"id": "", "title": "프리뮬라"}, {"id": "", "title": "you change my"}], "고우림": [{"id": "CsWTXNldL80", "title": "그리운 얼굴 • 불명 • 190525"}, {"id": "EAtiy7PrtXA", "title": "나의 연인 • 불명 • 190907"}, {"id": "6agJm6xDJmw", "title": "창귀 • 불명 • 260718"}, {"id": "Z1JLi1zjU_s", "title": "백만송이 장미 • 나의 아저씨 OST Part. 5 • 2018"}, {"id": "bIznr0ndpyc", "title": "삐에로 • 디 엠파이어: 법의 제국 • 2022"}, {"id": "5lK3W7Wh9tI", "title": "Everything • Everything • 2025"}, {"id": "wODGtiptpbU", "title": "Angel • Mystique • 2019"}, {"id": "Rf7C0M1AyRc", "title": "Je suis malade • 팬텀싱어 올스타전 Episode.3 • 2021"}, {"id": "RzwudvYwSDQ", "title": "이 계절의 꽃 • Mystique • 2019"}, {"id": "TdyRa9zzvH0", "title": "Time In A Bottle • 팬텀싱어 올스타전 Episode.2 • 2021"}, {"id": "j7QYQT43px4", "title": "My Heart Will Go On • The Forestella • 2021"}, {"id": "UF7u-n4f99E", "title": "야상곡 • Mystique • 2019"}, {"id": "eDfNTukYrXQ", "title": "We Are The Champions • The Forestella • 2021"}, {"id": "6w8v6rMHAzI", "title": "눈물 속에 홀로 • The Forestella • 2021"}, {"id": "", "title": "아임 커밍 나우"}, {"id": "", "title": "리맨시타"}], "저장소": []};
 let data=JSON.parse(JSON.stringify(seed)), mem='배두훈', cur=-1, auto=true, shuf=false, rep='all', player=null, ready=false, playing=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')MEM.forEach(m=>{if(Array.isArray(s[m]))data[m]=s[m]})}catch(e){}
+let st={};try{st=JSON.parse(localStorage.getItem('fs-intro-state'))||{}}catch(e){}
+if(st.mem==='전체'||MEM.includes(st.mem))mem=st.mem;
 let list=data[mem], editI=-1;
+if(mem==='전체'){const x=(Array.isArray(st.mix)?st.mix:[]).map(([m,i])=>data[m]&&data[m][i]).filter(Boolean);list=x.length?x:mix(MEM.flatMap(m=>data[m]))}
 const owner=o=>MEM.find(m=>data[m].includes(o))||'';
 const isAll=()=>mem==='전체';
 function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const warnStore=()=>{$('smsg').textContent='⚠ 이 브라우저에서는 목록을 저장할 수 없어요. 새로고침하면 바뀐 순서·곡이 사라져요. 카카오톡·네이버 앱 안의 브라우저 말고 크롬이나 사파리로 열어 주세요.';$('smsg').style.color='#b3261e'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){warnStore();return false}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function parseId(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return u;
  const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:null}
-function tabs(){$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll()}
+function remember(){st.mem=mem;st.mix=mem==='전체'?list.map(x=>{const m=MEM.find(k=>data[k].includes(x));return m?[m,data[m].indexOf(x)]:null}).filter(Boolean):undefined;try{localStorage.setItem('fs-intro-state',JSON.stringify(st))}catch(e){}}
+function tabs(){remember();$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll()}
 function render(){
  $('list').innerHTML=list.map((s,i)=>{const play=s.id?`<button data-play="${i}">${i===cur&&playing?'정지':'재생'}</button>`:'';const link=s.id?`<button data-link="${i}">수정</button>`:`<button data-link="${i}">링크 넣기</button>`;
   const row=editI===i?`<div class="lrow"><input id="tin" placeholder="곡 제목" value="${esc(s.title||'')}"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
-  return `<li data-i="${i}" class="${i===cur?'cur':''} ${s.id?'':'nolink'}" style="flex-wrap:wrap"><span>${i===cur?'▶':i+1}</span><span class="t">${isAll()?`<span class="tag">${owner(s)}</span>`:''}${esc(s.title||s.id)}</span>${play}${link}${isAll()?'':`<button data-up="${i}" aria-label="위로">↑</button><button data-del="${i}" aria-label="삭제">삭제</button>`}${row}</li>`}).join('');
+  return `<li data-i="${i}" class="${i===cur?'cur':''} ${s.id?'':'nolink'}" style="flex-wrap:wrap"><span>${i===cur?'▶':i+1}</span><span class="t">${isAll()?`<span class="tag">${owner(s)}</span>`:''}${esc(s.title||s.id)}</span>${play}${link}${isAll()?'':`<button data-up="${i}" aria-label="위로" title="한 번 누르면 위로, 두 번 누르면 아래로">↕</button><button data-del="${i}" aria-label="삭제">삭제</button>`}${row}</li>`}).join('');
  const n=list.filter(x=>x.id).length;
  $('now').textContent=cur>=0&&list[cur]?'지금: '+(list[cur].title||list[cur].id):`${isAll()?'전체 멤버 섞기:':(mem==='저장소'?'저장소':mem+' 도입부')} 곡 ${list.length}개 (재생 가능 ${n}개) · 재생 버튼을 누르거나 곡을 고르세요`;
  if(editI>=0&&$('tin'))(list[editI].id?$('tin'):$('lin')).focus();
@@ -102,6 +108,8 @@ function playAt(i,dir){if(!list.length)return;i=(i+list.length)%list.length;dir=
 function nextIdx(){const c=list.map((x,i)=>i).filter(ok);if(!c.length)return -1;
  if(shuf&&c.length>1){let r;do r=c[Math.floor(Math.random()*c.length)];while(r===cur);return r}
  const n=c.find(i=>i>cur);return n!=null?n:(rep==='all'?c[0]:-1)}
+let lastUp={t:0,i:-1},upT=null;
+const move=(i,dir)=>{const j=i+dir;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];if(cur===i)cur=j;else if(cur===j)cur=i;save();render()};
 $('list').onclick=e=>{const d=e.target.dataset;
  if(d.play!=null){const i=+d.play;if(i===cur){if(ready)(playing?player.pauseVideo():player.playVideo())}else playAt(i);return}
  if(d.link!=null){editI=editI===+d.link?-1:+d.link;render();return}
@@ -113,7 +121,9 @@ $('list').onclick=e=>{const d=e.target.dataset;
   list[i].id=id;list[i].title=t||id;editI=-1;save();render();return}
  if(e.target.tagName==='INPUT')return;
  if(d.del!=null){const i=+d.del;list.splice(i,1);if(i<cur)cur--;else if(i===cur)cur=-1;editI=-1;save();render();return}
- if(d.up!=null){const i=+d.up;if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];if(cur===i)cur--;else if(cur===i-1)cur++;save();render()}return}
+ if(d.up!=null){const i=+d.up,t=Date.now();
+  if(lastUp.i===i&&t-lastUp.t<350){clearTimeout(upT);upT=null;lastUp={t:0,i:-1};move(i,1);return}
+  lastUp={t,i};clearTimeout(upT);upT=setTimeout(()=>{upT=null;move(i,-1)},320);return}
  if(e.target.closest('a'))return;const li=e.target.closest('li');if(li)playAt(+li.dataset.i)};
 $('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m||m===mem)return;mem=m;list=data[m];cur=-1;editI=-1;tabs();render();
  if(ready)player.stopVideo();$('err').hidden=true};
@@ -151,6 +161,7 @@ function doImport(merge){let o;try{let t=$('bx').value.trim();if(t.startsWith('F
  save();if(isAll())$('allb').click();else{list=data[mem];cur=-1;editI=-1;render()}
  $('bx').value='';$('bmsg').textContent=merge?`${n}곡을 합쳤어요.`:`${n}곡으로 바꿨어요.`}
 $('imr').onclick=()=>doImport(false);$('imm').onclick=()=>doImport(true);
+try{localStorage.setItem('fs-test','1');localStorage.removeItem('fs-test')}catch(e){warnStore()}
 tabs();render();
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
