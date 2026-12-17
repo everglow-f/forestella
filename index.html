@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR
 main{max-width:860px;margin:auto;padding:16px}
 h1{font-size:28px;line-height:1.15;margin:8px 0 4px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
-.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vid{position:sticky;top:0;z-index:5;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .vid>div,.vid iframe{position:absolute;inset:0;width:100%;height:100%}
 .now{margin:10px 0 4px;font-weight:700}
 .err{margin:10px 0;padding:12px;border-radius:10px;background:#b3261e;color:#fff;font-size:14px}.err a{color:#fff;font-weight:700}
@@ -53,6 +53,12 @@ li button{min-height:28px;padding:0 6px;font-size:12px;border-radius:8px}
 <div class="vid"><div id="player"></div></div>
 <div class="err" id="err" hidden></div>
 <div class="now" id="now">재생할 곡을 고르세요</div>
+<div id="sortm" class="ctr">
+  <button data-s="start">포레의 시작</button>
+  <button data-s="now">포레의 현재</button>
+  <button data-s="evo">Evolution</button>
+  <button data-s="legacy">THE LEGACY</button>
+</div>
 <div class="ctr">
   <button id="prev">⏮ 이전</button>
   <button id="play">▶ 재생</button>
@@ -60,13 +66,6 @@ li button{min-height:28px;padding:0 6px;font-size:12px;border-radius:8px}
   <button id="auto" class="on">자동 다음곡</button>
   <button id="shuf">셔플</button>
   <button id="rep">반복: 전체</button>
-  <button id="sortb">정렬 ▾</button>
-</div>
-<div id="sortm" class="ctr" hidden>
-  <button data-s="start">포레의 시작</button>
-  <button data-s="now">포레의 현재</button>
-  <button data-s="evo">Evolution</button>
-  <button data-s="legacy">THE LEGACY</button>
 </div>
 <div id="smsg" class="bmsg" style="margin:4px 0 8px"></div>
 <ol id="list"></ol>
@@ -98,7 +97,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function parseId(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return u;
  const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:null}
 function remember(){st.mem=mem;st.mix=mem==='전체'?list.map(x=>{const m=MEM.find(k=>data[k].includes(x));return m?[m,data[m].indexOf(x)]:null}).filter(Boolean):undefined;try{localStorage.setItem('fs-intro-state',JSON.stringify(st))}catch(e){}}
-function tabs(){remember();$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll();$('sortb').hidden=isAll();$('sortm').hidden=true}
+function tabs(){remember();$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll();$('sortm').hidden=isAll()}
 function render(){
  $('list').innerHTML=list.map((s,i)=>{const play=s.id?`<button data-play="${i}">${i===cur&&playing?'정지':'재생'}</button>`:'';const link=s.id?`<button data-link="${i}">수정</button>`:`<button data-link="${i}">링크 넣기</button>`;
   const row=editI===i?`<div class="lrow"><input id="tin" placeholder="곡 제목" value="${esc(s.title||'')}"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
@@ -162,8 +161,7 @@ function doSort(kind){if(isAll())return;const arr=data[mem],cobj=list[cur];
   data[mem]=gs.flatMap(g=>g.xs.sort(desc?cmpDDesc:cmpD)).map(x=>x.s)}
  else if(kind==='now'){items.sort((a,b)=>cmpDDesc(a,b)||cmpM(a,b));data[mem]=items.map(x=>x.s)}
  else{items.sort((a,b)=>cmpD(a,b)||cmpM(a,b));data[mem]=items.map(x=>x.s)}
- list=data[mem];cur=list.indexOf(cobj);editI=-1;save();render();$('sortm').hidden=true}
-$('sortb').onclick=()=>{$('sortm').hidden=!$('sortm').hidden};
+ list=data[mem];cur=list.indexOf(cobj);editI=-1;save();render()}
 $('sortm').onclick=e=>{const k=e.target.dataset.s;if(k)doSort(k)};
 $('addb').onclick=()=>{const u=$('url').value.trim(),t=$('ttl').value.replace(/\s*\/\s*/g,' • ').trim();let id='';
  if(u){id=parseId(u);if(!id){$('url').value='';$('url').placeholder='올바른 유튜브 링크가 아닙니다';return}}
