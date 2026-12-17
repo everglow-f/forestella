@@ -24,6 +24,7 @@ textarea{width:100%;font:14px/1.4 monospace;padding:10px;border-radius:10px;bord
 button{font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:480px){main{padding:10px 8px}}.sm{display:grid;gap:4px;margin:6px 0}.sm4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm button{min-height:32px;padding:0;font-size:11px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}
 .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px}.tabs button{padding:0 4px;font-weight:700}
 [hidden]{display:none!important}
 .allb{width:100%;margin:0 0 12px;font-weight:700}.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--acc);color:#fff;margin-right:6px;vertical-align:1px}
@@ -52,14 +53,14 @@ li button{min-height:28px;padding:0 6px;font-size:12px;border-radius:8px}
 <button id="allb" class="allb">🔀 전체 곡 섞어서 랜덤 재생</button>
 <div class="vid"><div id="player"></div></div>
 <div class="err" id="err" hidden></div>
-<div class="now" id="now">재생할 곡을 고르세요</div>
-<div id="sortm" class="ctr">
+<div class="now" id="now"></div>
+<div id="sortm" class="ctr sm sm4">
   <button data-s="start">포레의 시작</button>
   <button data-s="now">포레의 현재</button>
   <button data-s="evo">Evolution</button>
   <button data-s="legacy">THE LEGACY</button>
 </div>
-<div class="ctr">
+<div class="ctr sm sm6">
   <button id="prev">⏮ 이전</button>
   <button id="play">▶ 재생</button>
   <button id="next">다음 ⏭</button>
@@ -103,7 +104,7 @@ function render(){
   const row=editI===i?`<div class="lrow"><input id="tin" placeholder="곡 제목" value="${esc(s.title||'')}"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
   return `<li data-i="${i}" class="${i===cur?'cur':''} ${s.id?'':'nolink'}" style="flex-wrap:wrap"><span>${i===cur?'▶':i+1}</span><span class="t">${isAll()?`<span class="tag">${owner(s)}</span>`:''}${esc(s.title||s.id)}</span>${play}${link}${isAll()?'':`<button data-up="${i}" aria-label="위로" title="한 번 누르면 위로, 두 번 누르면 아래로">↕</button><button data-del="${i}" aria-label="삭제">삭제</button>`}${row}</li>`}).join('');
  const n=list.filter(x=>x.id).length;
- $('now').textContent=cur>=0&&list[cur]?'지금: '+(list[cur].title||list[cur].id):`${isAll()?'전체 멤버 섞기:':(mem==='저장소'?'저장소':mem+' 도입부')} 곡 ${list.length}개 (재생 가능 ${n}개) · 재생 버튼을 누르거나 곡을 고르세요`;
+ $('now').textContent=cur>=0&&list[cur]?'지금: '+(list[cur].title||list[cur].id):'';
  if(editI>=0&&$('tin'))(list[editI].id?$('tin'):$('lin')).focus();
 }
 const ok=i=>list[i]&&list[i].id;
