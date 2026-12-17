@@ -87,7 +87,7 @@ function parseId(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return u;
  const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:null}
 function tabs(){$('tabs').innerHTML=MEM.map(m=>`<button data-m="${m}" class="${m===mem?'on':''}">${m}</button>`).join('');$('allb').classList.toggle('on',isAll());$('addrow').hidden=isAll()}
 function render(){
- $('list').innerHTML=list.map((s,i)=>{const play=s.id?`<button data-play="${i}">${i===cur&&playing?'정지':'재생'}</button>`:'';const link=s.id?`<a class="yt" href="https://www.youtube.com/watch?v=${esc(s.id)}" target="_blank" rel="noopener">유튜브↗</a><button data-link="${i}">수정</button>`:`<button data-link="${i}">링크 넣기</button>`;
+ $('list').innerHTML=list.map((s,i)=>{const play=s.id?`<button data-play="${i}">${i===cur&&playing?'정지':'재생'}</button>`:'';const link=s.id?`<button data-link="${i}">수정</button>`:`<button data-link="${i}">링크 넣기</button>`;
   const row=editI===i?`<div class="lrow"><input id="tin" placeholder="곡 제목" value="${esc(s.title||'')}"><input id="lin" placeholder="유튜브 링크 붙여넣기" value="${s.id?'https://youtu.be/'+esc(s.id):''}"><button data-save="${i}">저장</button><button data-cancel="1">취소</button></div>`:'';
   return `<li data-i="${i}" class="${i===cur?'cur':''} ${s.id?'':'nolink'}" style="flex-wrap:wrap"><span>${i===cur?'▶':i+1}</span><span class="t">${isAll()?`<span class="tag">${owner(s)}</span>`:''}${esc(s.title||s.id)}</span>${play}${link}${isAll()?'':`<button data-up="${i}" aria-label="위로">↑</button><button data-del="${i}" aria-label="삭제">삭제</button>`}${row}</li>`}).join('');
  const n=list.filter(x=>x.id).length;
